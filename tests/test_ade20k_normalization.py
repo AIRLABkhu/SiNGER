@@ -42,10 +42,6 @@ def data(ade20k, monkeypatch, tmp_path):
         Image.new("L", (5, 4), mask_value).save(tmp_path / "annotations" / split / "sample.png")
     (tmp_path / "objectInfo150.txt").write_text("1\tfixture\n", encoding="ascii")
     monkeypatch.setattr(ade20k, "ADE20k", partial(ade20k.ADE20k, dataroot=tmp_path))
-    # The training-only wrapper uses an older Albumentations constructor.
-    # Substitute its underlying jitter so this fixture tests loader wiring
-    # and the real validation pipeline independently of that API mismatch.
-    monkeypatch.setattr(ade20k, "SafeColorJitter", A.ColorJitter)
     common = sys.modules[f"{ade20k.__package__}._common"]
     # Use the actual distributed sampler without starting a process group.
     monkeypatch.setattr(common, "DistributedSampler", partial(DistributedSampler, num_replicas=2, rank=0))
@@ -102,7 +98,7 @@ def test_shared_loader_preserves_splits_transforms_and_loader_settings(data, use
 
     train_steps = train.dataset.transform.transforms
     assert [type(step).__name__ for step in train_steps] == [
-        "RandomResizedCrop", "HorizontalFlip", "ColorJitter", "Normalize", "ToTensorV2",
+        "RandomResizedCrop", "HorizontalFlip", "SafeColorJitter", "Normalize", "ToTensorV2",
     ]
     assert train_steps[0].size == (24, 24)
     val_steps = validation.dataset.transform.transforms
