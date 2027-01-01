@@ -81,21 +81,21 @@ python3 setup.py develop
   # ImageNet-1K classification
   export SET_DC="--nproc-per-node=$CUDA_DEVICE_COUNT"
   export ARGS="--epochs 150 --batch-size 64 --test-batch-size 64 -lr 0.5"
-  export SAVE_DIR="vit-baselines/singer,vit-large,vit-tiny,layer17"
+  export SAVE_DIR="vit-baselines/singer,vit-large,vit-tiny,layer17,rank64"
   torchrun $SET_DC tools/lineval/imagenet.py $SAVE_DIR $ARGS 
   python tools/lineval/test/imagenet.py $SAVE_DIR
 
   # NYUd Depth estimation
   export SET_DC="--nproc-per-node=$CUDA_DEVICE_COUNT"
   export ARGS="--epochs 200 --batch-size 64 --test-batch-size 64 -lr 0.5"
-  export SAVE_DIR="vit-baselines/singer,vit-large,vit-tiny,layer17"
+  export SAVE_DIR="vit-baselines/singer,vit-large,vit-tiny,layer17,rank64"
   torchrun $SET_DC tools/lineval/nyud.py $SAVE_DIR $ARGS 
-  python tools/lineval/test/nyud.py $SAVE_DIR -t 0.6
+  python tools/lineval/test/nyud.py $SAVE_DIR --temperature 0.6
 
   # ADE-20K Semantic segmentation
   export SET_DC="--nproc-per-node=$CUDA_DEVICE_COUNT"
   export ARGS="--epochs 200 --batch-size 64 --test-batch-size 64 -lr 0.5"
-  export SAVE_DIR="vit-baselines/singer,vit-large,vit-tiny,layer17"
+  export SAVE_DIR="vit-baselines/singer,vit-large,vit-tiny,layer17,rank64"
   torchrun $SET_DC tools/lineval/ade20k.py $SAVE_DIR $ARGS
   python tools/lineval/test/ade20k.py $SAVE_DIR
   ```
