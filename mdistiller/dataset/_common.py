@@ -7,7 +7,7 @@ from albumentations.core.transforms_interface import ImageOnlyTransform
 
 class SafeColorJitter(ImageOnlyTransform):
     def __init__(self, brightness=0.2, contrast=0.2, saturation=0.2, hue=0.05, always_apply=False, p=1.0):
-        super().__init__(always_apply, p)
+        super().__init__(p=1.0 if always_apply else p)
         self.jitter = A.ColorJitter(
             brightness=brightness,
             contrast=contrast,
