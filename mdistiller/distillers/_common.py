@@ -88,11 +88,11 @@ class SiNGERAdapter(nn.Module):
         self.threshold = threshold
         d = W.size(0)
         method = method.lower()
-        U, S, _ = torch.linalg.svd(W, full_matrices=True)
-        small_indices = torch.nonzero(S < threshold, as_tuple=False).squeeze(-1)
-        N_raw = U[:, small_indices].t()
-        k = N_raw.size(0)
         if method == "singer":
+            U, S, _ = torch.linalg.svd(W, full_matrices=True)
+            small_indices = torch.nonzero(S < threshold, as_tuple=False).squeeze(-1)
+            N_raw = U[:, small_indices].t()
+            k = N_raw.size(0)
             if k == 0:
                 import warnings
                 warnings.warn("No explicit null-space detected; using random basis.")
